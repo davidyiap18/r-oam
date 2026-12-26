@@ -37,7 +37,7 @@ self.addEventListener("fetch", event => {
 
   // Always check the network first for app pages so phone users don't get
   // stuck on an older cached layout after a GitHub Pages update.
-  const isAppPage = request.mode === "navigate" || /\\.html?$/i.test(url.pathname);
+  const isAppPage = request.mode === "navigate" || url.pathname.toLowerCase().endsWith(".html");
 
   if (isAppPage) {
     event.respondWith((async () => {
