@@ -147,9 +147,66 @@ body{
 }
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 
+
+/* Compact top area: keep trip details above the fold */
+.top{
+ display:flex;flex-direction:row;align-items:center;justify-content:space-between;
+ gap:12px;margin-bottom:13px
+}
+.brand{gap:10px;min-width:0}
+.brand h1{margin:0}
+.brand-sub,.brand .eyebrow{display:none!important}
+.topright{display:flex;align-items:center;justify-content:flex-end}
+.tools-dropdown{position:relative}
+.tools-trigger{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;
+ min-height:40px;padding:8px 12px;cursor:pointer;list-style:none
+}
+.tools-trigger::-webkit-details-marker{display:none}
+.tools-trigger::marker{content:""}
+.tools-trigger svg{width:17px;height:17px;flex:0 0 auto}
+.tools-trigger .tools-chevron{width:14px;height:14px;transition:transform .18s}
+.tools-dropdown[open] .tools-chevron{transform:rotate(180deg)}
+.tools-panel{
+ position:absolute;right:0;top:calc(100% + 9px);z-index:100;
+ width:174px;display:grid;gap:7px;padding:9px;
+ border:1px solid #587267;border-radius:16px;
+ background:#1b3032;box-shadow:0 16px 40px #0009
+}
+.tools-panel .btn{width:100%;min-height:40px;text-align:left;padding:10px 12px;font-size:12px}
+.hero{
+ min-height:0!important;padding:18px 22px!important;margin-bottom:14px!important;
+ border-radius:22px!important
+}
+.hero:after{font-size:100px!important;right:22px!important;top:-8px!important}
+.hero h2{font-size:clamp(25px,3vw,34px)!important;line-height:1.08;margin:6px 0 11px!important}
+.hero p{display:none!important}
+.meta{margin-top:0!important;gap:7px}
+.chip{padding:5px 9px;font-size:10px}
+@media(max-width:700px){
+ .top{flex-direction:row!important;align-items:center!important;gap:10px!important;margin-bottom:12px!important}
+ .brand{gap:9px}
+ .brand h1{font-size:21px!important}
+ .topright{width:auto!important;display:flex!important;flex:0 0 auto}
+ .tools-trigger{min-height:38px;padding:7px 10px;font-size:12px}
+ .tools-panel{width:164px}
+ .hero{padding:15px 16px!important;margin-bottom:12px!important;border-radius:19px!important}
+ .hero:after{font-size:78px!important;right:9px!important;top:-3px!important}
+ .hero h2{font-size:25px!important;max-width:88%;margin:5px 0 9px!important}
+ .meta{gap:5px!important}
+ .chip{padding:5px 7px!important;font-size:9px!important}
+}
+@media(max-width:360px){
+ .top{gap:6px!important}
+ .brand{gap:7px}
+ .mark{width:40px!important;height:40px!important;flex-basis:40px!important}
+ .tools-trigger{gap:5px;padding:7px 8px}
+ .hero h2{font-size:23px!important}
+}
+
 </style></head><body><div class="app">
-<header class="top"><div class="brand"><div class="mark" aria-label="ROAM travel logo"><img src="./roam-icon.svg" alt=""></div><div><div class="eyebrow">READY WHEN YOU ARE</div><h1>ROAM</h1><div class="brand-sub">Less planning fuss. More room to wander.</div></div></div><div class="topright"><button class="btn" onclick="exportBackup()">Export trip</button><button class="btn" onclick="document.getElementById('backupImport').click()">Import trip</button><input id="backupImport" type="file" accept=".roam,.json,application/json" class="hide" onchange="importBackup(event)"><button class="btn" onclick="document.getElementById('excelImport').click()">Import Excel</button><input id="excelImport" type="file" accept=".xlsx,.xls" class="hide" onchange="importExcel(event)"></div></header>
-<section class="hero"><div class="eyebrow">27 DEC 2026 — 02 JAN 2027 · CHINA</div><h2>Guangzhou <span style="color:var(--mint)">×</span> Shenzhen</h2><p>Your plans in one place — with plenty of room for the happy detours.</p><div class="meta"><span class="chip">7 days · 6 nights</span><span class="chip">China time UTC+8</span><span class="chip">KL → Shenzhen → Guangzhou → Shenzhen → KL</span></div></section>
+<header class="top"><div class="brand"><div class="mark" aria-label="ROAM travel logo"><img src="./roam-icon.svg" alt=""></div><div><h1>ROAM</h1></div></div><div class="topright"><details class="tools-dropdown"><summary class="btn tools-trigger" aria-label="Trip tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Tools</span><svg class="tools-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="tools-panel"><button class="btn" onclick="exportBackup()">Export trip</button><button class="btn" onclick="document.getElementById('backupImport').click()">Import trip</button><input id="backupImport" type="file" accept=".roam,.json,application/json" class="hide" onchange="importBackup(event)"><button class="btn" onclick="document.getElementById('excelImport').click()">Import Excel</button><input id="excelImport" type="file" accept=".xlsx,.xls" class="hide" onchange="importExcel(event)"></div></details></div></header>
+<section class="hero"><div class="eyebrow">27 DEC 2026 — 02 JAN 2027 · CHINA</div><h2>Guangzhou <span style="color:var(--mint)">×</span> Shenzhen</h2><div class="meta"><span class="chip">7 days · 6 nights</span><span class="chip">China time UTC+8</span><span class="chip">KL → Shenzhen → Guangzhou → Shenzhen → KL</span></div></section>
 <nav class="tabs" aria-label="Main navigation"><button class="tab active" data-tab="now" aria-label="Now" onclick="showTab('now',this)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Now</span></button><button class="tab" data-tab="itinerary" aria-label="Itinerary" onclick="showTab('itinerary',this)"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg><span>Itinerary</span></button><button class="tab" data-tab="places" aria-label="Places" onclick="showTab('places',this)"><svg viewBox="0 0 24 24"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z"/><circle cx="12" cy="10" r="2.2"/></svg><span>Places</span></button><button class="tab" data-tab="food" aria-label="Food" onclick="showTab('food',this)"><svg viewBox="0 0 24 24"><path d="M6 3v7M9 3v7M6 7h3M7.5 10v11M16 3c-2 2-3 5-3 8h3v10M16 3v8"/></svg><span>Food</span></button><button class="tab" data-tab="projects" aria-label="Projects" onclick="showTab('projects',this)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg><span>Projects</span></button></nav>
 <main id="view"></main><div class="foot">Offline-first · Data stays on this device. Use Export trip / Import trip to transfer updates between your Mac and iPhone with AirDrop.</div></div>
 <div class="modal" id="modal"><div class="dialog"><div class="dialoghead"><h2 id="modalTitle">Edit activity</h2><button class="btn" onclick="closeModal()">✕</button></div><div id="modalBody"></div></div></div>
