@@ -291,15 +291,25 @@ body{padding-top:env(safe-area-inset-top);padding-left:env(safe-area-inset-left)
  .day-select b{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.day-select{transition:none}}
-/* Destination-led atmosphere: restrained colour, no flags or tourist graphics */
+/* Minimal destination identity: abstract geometry and restrained colour, never photographic */
 html{background:#101b1e}
-body{background:var(--trip-background,radial-gradient(ellipse at 82% -12%,#294a43 0,transparent 34%),radial-gradient(ellipse at 0% 35%,#172e31 0,transparent 38%),var(--bg));background-attachment:fixed;transition:background .45s ease;position:relative;isolation:isolate}
-body:before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.2;background:repeating-radial-gradient(ellipse at 88% 18%,transparent 0 54px,rgba(224,226,204,.07) 55px 56px,transparent 57px 92px);mask-image:linear-gradient(135deg,transparent 5%,#000 58%,transparent 100%)}
+body{background:var(--trip-background,linear-gradient(135deg,#101b1e,#172629));background-attachment:fixed;transition:background .45s ease;position:relative;isolation:isolate}
+body:before{content:'';position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.12;background:linear-gradient(120deg,transparent 0 24%,rgba(220,230,218,.12) 24.1% 24.25%,transparent 24.35% 100%),linear-gradient(30deg,transparent 0 67%,rgba(220,230,218,.1) 67.1% 67.25%,transparent 67.35% 100%);mask-image:linear-gradient(135deg,transparent 0%,#000 45%,transparent 100%)}
+body[data-country-theme="china"]:before{background:repeating-linear-gradient(90deg,transparent 0 68px,rgba(214,180,125,.12) 69px 70px,transparent 71px 138px),linear-gradient(135deg,transparent 0 48%,rgba(122,166,137,.12) 48.1% 48.3%,transparent 48.4% 100%)}
+body[data-country-theme="italy"]:before{background:repeating-linear-gradient(135deg,transparent 0 54px,rgba(203,166,125,.13) 55px 56px,transparent 57px 110px)}
+body[data-country-theme="japan"]:before{background:radial-gradient(circle at 82% 18%,transparent 0 54px,rgba(188,173,194,.16) 55px 56px,transparent 57px 100%),linear-gradient(90deg,transparent 0 78%,rgba(152,171,193,.1) 78.1% 78.25%,transparent 78.35%)}
+body[data-country-theme="france"]:before{background:repeating-linear-gradient(90deg,transparent 0 84px,rgba(157,184,201,.12) 85px 86px,transparent 87px 170px)}
+body[data-country-theme="greece"]:before{background:repeating-linear-gradient(0deg,transparent 0 48px,rgba(143,187,201,.12) 49px 50px,transparent 51px 100px)}
+body[data-country-theme="spain"]:before{background:repeating-linear-gradient(135deg,transparent 0 70px,rgba(204,155,112,.13) 71px 72px,transparent 73px 142px)}
+body[data-country-theme="korea"]:before{background:linear-gradient(45deg,transparent 0 48%,rgba(171,165,194,.13) 48.1% 48.3%,transparent 48.4% 100%),linear-gradient(-45deg,transparent 0 48%,rgba(133,174,185,.1) 48.1% 48.3%,transparent 48.4% 100%)}
+body[data-country-theme="thailand"]:before{background:repeating-linear-gradient(30deg,transparent 0 70px,rgba(195,166,112,.12) 71px 72px,transparent 73px 144px)}
+body[data-country-theme="switzerland"]:before{background:linear-gradient(135deg,transparent 0 49%,rgba(166,193,200,.14) 49.1% 49.3%,transparent 49.4% 100%),linear-gradient(45deg,transparent 0 49%,rgba(166,193,200,.09) 49.1% 49.3%,transparent 49.4% 100%)}
+body[data-country-theme="malaysia"]:before{background:repeating-linear-gradient(0deg,transparent 0 64px,rgba(191,171,119,.12) 65px 66px,transparent 67px 130px)}
 .app{position:relative;z-index:1}
 .modal{z-index:30}
 .hero{background:var(--trip-hero,linear-gradient(115deg,#203d39,#193034));transition:background .45s ease,border-color .45s ease}
-.hero:after{content:'';width:250px;height:250px;right:-85px;top:-130px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.075),transparent 68%);font-size:0}
-@media(max-width:700px){body{background-attachment:scroll}body:before{opacity:.14}}
+.hero:after{content:'';width:170px;height:170px;right:-60px;top:-85px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.055),transparent 70%);font-size:0}
+@media(max-width:700px){body{background-attachment:scroll}body:before{opacity:.09}}
 @media(prefers-reduced-motion:reduce){body,.hero{transition:none}}
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="mark" aria-label="ROAM travel logo"><img src="./roam-icon.svg" alt=""></div><div><h1>ROAM</h1></div></div><div class="topright"><details class="tools-dropdown"><summary class="btn tools-trigger" aria-label="Trip tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Tools</span><svg class="tools-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="tools-panel"><button class="btn" onclick="exportBackup()">Export trip</button><button class="btn" onclick="document.getElementById('backupImport').click()">Import trip</button><input id="backupImport" type="file" accept=".roam,.json,application/json" class="hide" onchange="importBackup(event)"><button class="btn" onclick="document.getElementById('excelImport').click()">Import Excel</button><input id="excelImport" type="file" accept=".xlsx,.xls" class="hide" onchange="importExcel(event)"></div></details></div></header>
