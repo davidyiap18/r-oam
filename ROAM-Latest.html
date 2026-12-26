@@ -364,6 +364,19 @@ body[data-country-theme="malaysia"]:before{background:repeating-linear-gradient(
  }
 }
 
+/* Destination-matched card surfaces */
+.card,.nextitem,.upcoming-card,.notice,.dialog{
+ background:var(--trip-card,linear-gradient(145deg,rgba(43,62,61,.94),rgba(27,41,44,.96)))!important;
+ border-color:var(--trip-card-border,rgba(150,177,167,.22))!important;
+ box-shadow:0 9px 26px rgba(0,0,0,.16),inset 0 1px 0 rgba(255,255,255,.055)!important;
+}
+.nowmain{background:var(--trip-hero)!important;border-color:var(--trip-card-border)!important}
+.event.blank{background:var(--trip-card)!important;border-color:var(--trip-card-border)!important}
+.search,.field input,.field textarea,.field select{
+ background:color-mix(in srgb,var(--trip-card) 78%,rgba(15,15,18,.45))!important;
+ border-color:var(--trip-card-border)!important;
+}
+
 </style></head><body><div class="app">
 <header class="top"><div class="brand"><div class="mark" aria-label="ROAM travel logo"><img src="./roam-icon.svg" alt=""></div><div><h1>ROAM</h1></div></div><div class="topright"><details class="tools-dropdown"><summary class="btn tools-trigger" aria-label="Trip tools"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg><span>Tools</span><svg class="tools-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></summary><div class="tools-panel"><button class="btn" onclick="exportBackup()">Export trip</button><button class="btn" onclick="document.getElementById('backupImport').click()">Import trip</button><input id="backupImport" type="file" accept=".roam,.json,application/json" class="hide" onchange="importBackup(event)"><button class="btn" onclick="document.getElementById('excelImport').click()">Import Excel</button><input id="excelImport" type="file" accept=".xlsx,.xls" class="hide" onchange="importExcel(event)"></div></details></div></header>
 <section class="hero"><div class="eyebrow">27 DEC 2026 — 02 JAN 2027 · CHINA</div><h2>Guangzhou <span style="color:var(--mint)">×</span> Shenzhen</h2><div class="meta"><span class="chip">7 days · 6 nights</span><span class="chip">China time UTC+8</span><span class="chip hero-weather" id="liveWeather" aria-live="polite">Weather loading…</span></div></section>
@@ -458,8 +471,23 @@ function applyTripTheme(){
   malaysia:['radial-gradient(ellipse at 82% 8%,rgba(189,151,82,.2),transparent 34%),radial-gradient(ellipse at 12% 70%,rgba(50,126,107,.23),transparent 42%),linear-gradient(135deg,#123b36 0%,#1d5148 52%,#2e4035 100%)','linear-gradient(115deg,rgba(74,124,85,.98),rgba(33,102,91,.98) 58%,rgba(133,101,52,.98))'],
   world:['radial-gradient(ellipse at 82% 8%,rgba(135,153,139,.18),transparent 34%),radial-gradient(ellipse at 12% 70%,rgba(75,116,111,.2),transparent 42%),linear-gradient(135deg,#101b1e 0%,#1a292c 55%,#222a2b 100%)','linear-gradient(115deg,rgba(55,82,76,.97),rgba(30,56,58,.97) 58%,rgba(69,74,66,.96))']
  };
- const palette=palettes[key];document.body.dataset.countryTheme=key;document.body.dataset.destinationCountry=country;
+ const palette=palettes[key];
+ const cardSurfaces={
+  china:['linear-gradient(145deg,rgba(91,39,49,.94),rgba(57,25,34,.96))','rgba(190,130,121,.27)'],
+  italy:['linear-gradient(145deg,rgba(91,67,48,.94),rgba(55,53,39,.96))','rgba(190,151,111,.25)'],
+  japan:['linear-gradient(145deg,rgba(54,61,96,.94),rgba(35,43,67,.96))','rgba(157,166,207,.25)'],
+  france:['linear-gradient(145deg,rgba(53,76,94,.94),rgba(34,49,64,.96))','rgba(150,178,197,.24)'],
+  greece:['linear-gradient(145deg,rgba(38,88,111,.94),rgba(22,57,76,.96))','rgba(128,183,204,.25)'],
+  spain:['linear-gradient(145deg,rgba(105,61,46,.94),rgba(60,47,38,.96))','rgba(198,143,108,.25)'],
+  korea:['linear-gradient(145deg,rgba(75,62,99,.94),rgba(42,48,66,.96))','rgba(174,157,198,.24)'],
+  thailand:['linear-gradient(145deg,rgba(43,88,70,.94),rgba(31,54,46,.96))','rgba(164,173,119,.24)'],
+  switzerland:['linear-gradient(145deg,rgba(49,83,96,.94),rgba(31,53,64,.96))','rgba(148,181,192,.24)'],
+  malaysia:['linear-gradient(145deg,rgba(37,91,80,.94),rgba(24,57,55,.96))','rgba(130,183,159,.24)'],
+  world:['linear-gradient(145deg,rgba(43,62,61,.94),rgba(27,41,44,.96))','rgba(150,177,167,.22)']
+ };
+ document.body.dataset.countryTheme=key;document.body.dataset.destinationCountry=country;
  document.body.style.setProperty('--trip-background',palette[0]);document.body.style.setProperty('--trip-hero',palette[1]);
+ document.body.style.setProperty('--trip-card',cardSurfaces[key][0]);document.body.style.setProperty('--trip-card-border',cardSurfaces[key][1]);
 }
 function render(){applyTripTheme();let v=document.getElementById('view');v.innerHTML=currentTab==='now'?renderNow():currentTab==='itinerary'?renderItinerary():currentTab==='places'?renderDirectory('places'):currentTab==='food'?renderDirectory('food'):renderProjects();loadTripWeather();}
 function openModal(title,body){document.getElementById('modalTitle').textContent=title;document.getElementById('modalBody').innerHTML=body;document.getElementById('modal').classList.add('show');}function closeModal(){document.getElementById('modal').classList.remove('show');}
