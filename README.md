@@ -1,20 +1,20 @@
 # ROAM — Travel Companion
 
-A mobile-first static travel companion hosted with GitHub Pages.
+ROAM is a mobile-first travel companion published with GitHub Pages.
 
-## Publish
+## Open ROAM
 
-1. Open **Settings → Pages** in this repository.
-2. Under **Build and deployment**, set **Source** to **GitHub Actions**.
-3. The workflow deploys automatically on every push to `main`. You can also run it from **Actions → Deploy ROAM to GitHub Pages → Run workflow**.
+Visit the GitHub Pages site. Enter your existing ROAM password at the welcome screen, or open the app file directly at `/ROAM-Latest.html`.
 
-After the first successful deployment, GitHub displays the site URL under **Settings → Pages** and in the workflow run.
+## App experience
 
-## Privacy and storage
+- ROAM branding with a minimalist route-and-location logo.
+- Five-section navigation dock fixed to the bottom of the screen, with iPhone safe-area spacing.
+- Warm, low-glare colours and a friendlier travel-focused interface.
+- Add ROAM to your phone's home screen to use its app icon and standalone display mode.
+- Offline app shell caching through the service worker.
 
-- This repository is public. The app and its embedded trip information are stored as encrypted ciphertext in four `roam-data-*.txt` files. `index.html` contains the unlock screen and encryption parameters. The unlock key is not stored in this repository.
-- The bundle uses AES-256-GCM encryption with a PBKDF2-SHA-256-derived key. Decryption happens in the visitor's browser over HTTPS.
-- After unlocking, itinerary edits, uploaded tickets and photos are stored in that browser's local storage. They are not synced to a server or automatically shared with other devices.
-- Browser local storage is not encrypted. Do not store passport scans, payment-card details, passwords or other highly sensitive documents in the app. Use the app's export function to keep a backup.
+## Data and privacy
 
-The site is still publicly reachable; encryption protects the bundled trip content at rest in the repository, not the unlock key if it is shared or the data after it has been unlocked on a device.
+This repository is public. The trip app file currently contains itinerary content, so anyone who can access the repository can read that file even though the welcome page still checks the existing password. Do not treat the static password screen as full website access control. Trip edits and attachments are saved in each browser's local storage; they do not automatically sync between devices. Use Export trip / Import trip to transfer updates.
+
