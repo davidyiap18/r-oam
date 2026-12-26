@@ -12,7 +12,7 @@ After the first successful deployment, GitHub displays the site URL under **Sett
 
 ## Privacy and storage
 
-- This repository is public. The app and its embedded trip information are stored in an encrypted bundle (`index.html` contains the unlock screen and `roam.enc` contains ciphertext). The unlock key is not stored in this repository.
+- This repository is public. The app and its embedded trip information are stored as encrypted ciphertext in four `roam-data-*.txt` files. `index.html` contains the unlock screen and encryption parameters. The unlock key is not stored in this repository.
 - The bundle uses AES-256-GCM encryption with a PBKDF2-SHA-256-derived key. Decryption happens in the visitor's browser over HTTPS.
 - After unlocking, itinerary edits, uploaded tickets and photos are stored in that browser's local storage. They are not synced to a server or automatically shared with other devices.
 - Browser local storage is not encrypted. Do not store passport scans, payment-card details, passwords or other highly sensitive documents in the app. Use the app's export function to keep a backup.
