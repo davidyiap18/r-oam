@@ -1,0 +1,19 @@
+{
+  "name": "ROAM — Travel Companion",
+  "short_name": "ROAM",
+  "description": "Less planning fuss. More room to wander.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#142327",
+  "theme_color": "#193e3d",
+  "icons": [
+    {
+      "src": "./roam-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
